@@ -303,9 +303,6 @@ export default function Home() {
         </div>
         <div className="mb-8 flex flex-wrap gap-2">
           {categoryOptions.map(([key,label]) => <button key={key} onClick={() => { setFilter(key); setFavoritesOnly(false); }} className={`rounded-full px-5 py-2.5 text-sm ${filter===key && !favoritesOnly ? "bg-[#1E1E1E] text-white" : "border border-[#e1d6c7] bg-white"}`}>{label}</button>)}
-          <button type="button" onClick={() => setFavoritesOnly(value => !value)} className={`rounded-full px-5 py-2.5 text-sm ${favoritesOnly ? "bg-[#B8860B] text-white" : "border border-[#d8c7a9] bg-white"}`}>
-            ♥ {t.favorite} ({favoriteIds.length})
-          </button>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visibleProducts.map(product => <article key={product.id} className="group overflow-hidden rounded-2xl border border-[#e9e0d5] bg-white shadow-[0_8px_30px_rgba(54,42,25,.04)]">
