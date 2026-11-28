@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 const supabaseUrl = process.env.SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const publicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
 const ownerKey = process.env.OWNER_ACCESS_KEY_V4 || process.env.OWNER_ACCESS_KEY_V3 || process.env.OWNER_ACCESS_KEY_V2 || process.env.OWNER_ACCESS_KEY;
 
 function configured() {
@@ -32,7 +33,7 @@ export async function POST(request: NextRequest) {
     const accessToken = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
     if (accessToken) {
       const userResponse = await fetch(`${supabaseUrl}/auth/v1/user`, {
-        headers: { apikey: serviceKey!, Authorization: `Bearer ${accessToken}` }, cache: "no-store"
+        headers: { apikey: publicKey || serviceKey!, Authorization: `Bearer ${accessToken}` }, cache: "no-store"
       });
       if (userResponse.ok) {
         const authUser = await userResponse.json();
