@@ -100,18 +100,6 @@ export default function AccountPage() {
                 <p className="text-xs text-[#82776b]">البريد الإلكتروني</p>
                 <p className="mt-1 break-all font-semibold" dir="ltr">{session.user.email}</p>
               </div>
-              <section className="text-right">
-                <h2 className="mb-3 text-lg font-bold">طلباتي السابقة</h2>
-                {ordersLoading ? <p className="text-sm text-[#82776b]">جارٍ تحميل الطلبات…</p> : orders.length === 0 ? <p className="rounded-xl bg-[#F2ECE4] p-4 text-sm text-[#82776b]">لا توجد طلبات مرتبطة بحسابك حتى الآن.</p> : <div className="space-y-3">
-                  {orders.map(order => <article key={order.id} className="rounded-2xl border border-[#e8dfd2] p-4">
-                    <div className="flex items-center justify-between gap-2"><strong>طلب رقم {order.id}</strong><span className="text-xs text-[#8b681d]">{order.status}</span></div>
-                    <p className="mt-1 text-xs text-[#82776b]">{new Date(order.createdAt).toLocaleString("ar-EG")}</p>
-                    <div className="mt-3 space-y-2 text-sm">
-                      {(order.items?.length ? order.items : [{name:order.product,color:"",size:"",quantity:1,price:0}]).map((item,index) => <p key={index}>{item.name} · اللون: {item.color || "—"} · المقاس: {item.size || "—"} · الكمية: {item.quantity}</p>)}
-                    </div>
-                  </article>)}
-                </div>}
-              </section>
               <button onClick={logout} disabled={busy} className="w-full rounded-full bg-[#1E1E1E] px-5 py-3 font-semibold text-white disabled:opacity-50">{busy ? "..." : "تسجيل الخروج"}</button>
             </div>
           ) : (
@@ -139,6 +127,27 @@ export default function AccountPage() {
               </form>
             </>
           )}
+
+          <section className="mt-7 rounded-2xl border border-[#e8dfd2] bg-white p-5 text-right">
+            <h2 className="mb-3 text-lg font-bold">طلباتي السابقة</h2>
+            {!session ? (
+              <p className="rounded-xl bg-[#F2ECE4] p-4 text-sm leading-7 text-[#82776b]">سجّلي الدخول أولًا لعرض الطلبات التي قمتِ بها من خلال حسابك.</p>
+            ) : ordersLoading ? (
+              <p className="text-sm text-[#82776b]">جارٍ تحميل الطلبات…</p>
+            ) : orders.length === 0 ? (
+              <p className="rounded-xl bg-[#F2ECE4] p-4 text-sm text-[#82776b]">لا توجد طلبات مرتبطة بحسابك حتى الآن.</p>
+            ) : (
+              <div className="space-y-3">
+                {orders.map(order => <article key={order.id} className="rounded-2xl border border-[#e8dfd2] p-4">
+                  <div className="flex items-center justify-between gap-2"><strong>طلب رقم {order.id}</strong><span className="text-xs text-[#8b681d]">{order.status}</span></div>
+                  <p className="mt-1 text-xs text-[#82776b]">{new Date(order.createdAt).toLocaleString("ar-EG")}</p>
+                  <div className="mt-3 space-y-2 text-sm">
+                    {(order.items?.length ? order.items : [{name:order.product,color:"",size:"",quantity:1,price:0}]).map((item,index) => <p key={index}>{item.name} · اللون: {item.color || "—"} · المقاس: {item.size || "—"} · الكمية: {item.quantity}</p>)}
+                  </div>
+                </article>)}
+              </div>
+            )}
+          </section>
 
           {message && <p role="status" className="mt-5 rounded-xl bg-[#edf7ee] p-3 text-sm leading-7 text-[#276338]">{message}</p>}
           {error && <p role="alert" className="mt-5 rounded-xl bg-red-50 p-3 text-sm leading-7 text-red-700">{error}</p>}
