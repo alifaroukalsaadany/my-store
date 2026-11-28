@@ -80,7 +80,9 @@ export default function Home() {
   const [newPiece, setNewPiece] = useState({ nameAr:"", nameEn:"", category:"shirts" });
   const [addOpen, setAddOpen] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [cartCount, setCartCount] = useState(0);\n  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);\n  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const fileRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const touchStartX = useRef<number | null>(null);
   const t = copy[lang];
