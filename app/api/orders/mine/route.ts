@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 const supabaseUrl = process.env.SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const publicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
 
 export async function GET(request: NextRequest) {
   if (!supabaseUrl || !serviceKey) return NextResponse.json({ error: "Service unavailable." }, { status: 503 });
@@ -10,7 +11,7 @@ export async function GET(request: NextRequest) {
   const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
   if (!token) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   const userResponse = await fetch(`${supabaseUrl}/auth/v1/user`, {
-    headers: { apikey: serviceKey, Authorization: `Bearer ${token}` }, cache: "no-store"
+    headers: { apikey: publicKey || serviceKey, Authorization: `Bearer ${token}` }, cache: "no-store"
   });
   if (!userResponse.ok) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   const user = await userResponse.json();
