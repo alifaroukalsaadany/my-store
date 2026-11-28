@@ -83,12 +83,26 @@ export default function Home() {
   const [cartCount, setCartCount] = useState(0);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favoritesReady, setFavoritesReady] = useState(false);
   const fileRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const touchStartX = useRef<number | null>(null);
   const t = copy[lang];
   const isAr = lang === "ar";
 
   const visibleProducts = useMemo(() => products.filter(p => (filter === "all" || p.category === filter) && (!favoritesOnly || favoriteIds.includes(p.id))), [products, filter, favoritesOnly, favoriteIds]);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("level-favorite-products") || "[]");
+      if (Array.isArray(saved)) setFavoriteIds(saved.filter((id): id is string => typeof id === "string"));
+    } catch {}
+    setFavoritesReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!favoritesReady) return;
+    try { localStorage.setItem("level-favorite-products", JSON.stringify(favoriteIds)); } catch {}
+  }, [favoriteIds, favoritesReady]);
 
   useEffect(() => {
     let nextCopy = Math.floor(Math.random() * heroCopies.length);
@@ -156,6 +170,10 @@ export default function Home() {
     document.documentElement.lang = lang;
     document.documentElement.dir = isAr ? "rtl" : "ltr";
   }, [lang, isAr]);
+
+  function toggleFavorite(id: string) {
+    setFavoriteIds(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
+  }
 
   function uploadFor(id: string, file?: File) {
     if (!file || !file.type.startsWith("image/")) return;
@@ -283,11 +301,17 @@ export default function Home() {
           <div><p className="text-sm tracking-[.2em] text-[#9B741C]">THE COLLECTION</p><h2 className="mt-2 text-3xl font-semibold">{t.collection}</h2></div>
         </div>
         <div className="mb-8 flex flex-wrap gap-2">
-          {categoryOptions.map(([key,label]) => <button key={key} onClick={() => setFilter(key)} className={`rounded-full px-5 py-2.5 text-sm ${filter===key ? "bg-[#1E1E1E] text-white" : "border border-[#e1d6c7] bg-white"}`}>{label}</button>)}
+          {categoryOptions.map(([key,label]) => <button key={key} onClick={() => { setFilter(key); setFavoritesOnly(false); }} className={`rounded-full px-5 py-2.5 text-sm ${filter===key && !favoritesOnly ? "bg-[#1E1E1E] text-white" : "border border-[#e1d6c7] bg-white"}`}>{label}</button>)}
+          <button type="button" onClick={() => setFavoritesOnly(value => !value)} className={`rounded-full px-5 py-2.5 text-sm ${favoritesOnly ? "bg-[#B8860B] text-white" : "border border-[#d8c7a9] bg-white"}`}>
+            ♥ {t.favorite} ({favoriteIds.length})
+          </button>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visibleProducts.map(product => <article key={product.id} className="group overflow-hidden rounded-2xl border border-[#e9e0d5] bg-white shadow-[0_8px_30px_rgba(54,42,25,.04)]">
             <div className="relative bg-[#F2ECE4]">
+              <button type="button" onClick={() => toggleFavorite(product.id)} aria-label={favoriteIds.includes(product.id) ? t.saved : t.saveFavorite} title={favoriteIds.includes(product.id) ? t.saved : t.saveFavorite} className={`absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-2xl shadow-md transition ${favoriteIds.includes(product.id) ? "text-red-600" : "text-[#82776b]"}`}>
+                {favoriteIds.includes(product.id) ? "♥" : "♡"}
+              </button>
               {product.images.length ? <div>
                 <div className="relative h-[290px] w-full overflow-hidden touch-pan-y select-none" onTouchStart={event => { touchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={event => { const start = touchStartX.current; const end = event.changedTouches[0]?.clientX; touchStartX.current = null; if (start === null || end === undefined || Math.abs(end - start) < 40 || product.images.length < 2) return; setImageIndexes(old => { const current = old[product.id] || 0; const logical = current < 0 ? product.images.length - 1 : current >= product.images.length ? 0 : current; return { ...old, [product.id]: end < start ? (logical === product.images.length - 1 ? product.images.length : logical + 1) : (logical === 0 ? -1 : logical - 1) }; }); }}>
                   {loopImages(product.images).map((src, index) => <img key={src + index} src={src} alt={isAr ? product.nameAr : product.nameEn} onTransitionEnd={() => { const current = imageIndexes[product.id] || 0; if ((current === product.images.length && index === product.images.length + 1) || (current === -1 && index === 0)) { setImageReset(old => ({ ...old, [product.id]: true })); setImageIndexes(old => ({ ...old, [product.id]: current === -1 ? product.images.length - 1 : 0 })); requestAnimationFrame(() => requestAnimationFrame(() => setImageReset(old => ({ ...old, [product.id]: false })))); } }} style={{ transform: product.images.length === 1 ? "translateX(0%)" : `translateX(${(index - ((imageIndexes[product.id] || 0) + 1)) * 100}%)` }} className={`absolute inset-0 h-full w-full object-cover ${imageReset[product.id] ? "transition-none" : "transition-transform duration-500 ease-in-out"}`} />)}
