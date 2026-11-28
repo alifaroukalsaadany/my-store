@@ -22,7 +22,7 @@ const heroCopies = [
 const copy = {
   ar: {
     tagline:"اكتشفي اختيارات تكمّل أناقتك كل يوم", collection:"تسوقي المجموعة", all:"كل القطع", shirts:"قمصان وكاجوال", knit:"تريكو وجواكت", outfits:"أطقم خروج",
-    preview:"وضع المعاينة", add:"إضافة قطعة جديدة", change:"تغيير الصورة", order:"اطلبي الآن مباشرة", unknown:"السعر غير مُعرّف حاليًا",
+    preview:"وضع المعاينة", add:"إضافة قطعة جديدة", change:"تغيير الصورة", order:"اطلبي الآن مباشرة", unknown:"السعر غير مُعرّف حاليًا", favorite:"المفضلة", saved:"إزالة من المفضلة", saveFavorite:"إضافة للمفضلة",
     location:"زورينا في المتجر", address:ADDRESS, whatsapp:"تواصلي عبر واتساب", benefitTitle:"تسوق أسهل… ووقتك أغلى",
     benefit:"اطلبي من مكانك بدل مشوار طويل من المناطق البعيدة، وسجّلي طلبك مباشرة دون انتظار الرد على رسائل السوشيال ميديا.",
     owner:"إشعارات الإدارة", ownerKey:"مفتاح الإدارة", load:"عرض الطلبات", close:"إغلاق", noOrders:"لا توجد طلبات حتى الآن.",
@@ -34,7 +34,7 @@ const copy = {
   },
   en: {
     tagline:"Discover pieces that make every day feel special", collection:"Shop the collection", all:"All pieces", shirts:"Shirts & Casual", knit:"Knitwear & Jackets", outfits:"Outfits",
-    preview:"Preview Mode", add:"Add New Piece", change:"Change Photo", order:"Order Directly", unknown:"Price: Unknown",
+    preview:"Preview Mode", add:"Add New Piece", change:"Change Photo", order:"Order Directly", unknown:"Price: Unknown", favorite:"Favorites", saved:"Remove from favorites", saveFavorite:"Add to favorites",
     location:"Visit our boutique", address:ADDRESS, whatsapp:"Chat on WhatsApp", benefitTitle:"A simpler way to shop",
     benefit:"Order from wherever you are instead of travelling from distant areas. Submit your order directly without waiting for slow social-media replies.",
     owner:"Owner Orders", ownerKey:"Owner access key", load:"View orders", close:"Close", noOrders:"No orders yet.",
@@ -80,13 +80,13 @@ export default function Home() {
   const [newPiece, setNewPiece] = useState({ nameAr:"", nameEn:"", category:"shirts" });
   const [addOpen, setAddOpen] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
+  const [cartCount, setCartCount] = useState(0);\n  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);\n  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const fileRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const touchStartX = useRef<number | null>(null);
   const t = copy[lang];
   const isAr = lang === "ar";
 
-  const visibleProducts = useMemo(() => products.filter(p => filter === "all" || p.category === filter), [products, filter]);
+  const visibleProducts = useMemo(() => products.filter(p => (filter === "all" || p.category === filter) && (!favoritesOnly || favoriteIds.includes(p.id))), [products, filter, favoritesOnly, favoriteIds]);
 
   useEffect(() => {
     let nextCopy = Math.floor(Math.random() * heroCopies.length);
@@ -306,7 +306,7 @@ export default function Home() {
           </article>)}
         </div>
         {productsLoading && <p className="py-16 text-center text-[#82776b]">جارٍ تحميل المنتجات…</p>}
-        {!productsLoading && visibleProducts.length===0 && <p className="py-16 text-center text-[#82776b]">{t.empty}</p>}
+        {!productsLoading && visibleProducts.length===0 && <p className="py-16 text-center text-[#82776b]">{favoritesOnly ? (isAr ? "لسه ما ضفتيش منتجات للمفضلة." : "You have not added any favorites yet.") : t.empty}</p>}
       </section>
 
       <section className="bg-[#F2ECE4]">
