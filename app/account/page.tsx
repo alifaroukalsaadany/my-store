@@ -17,6 +17,7 @@ export default function AccountPage() {
   const [error, setError] = useState("");
   const [orders, setOrders] = useState<Array<{id:string;createdAt:string;product:string;items:Array<{name:string;color:string;size:string;quantity:number;price:number}>;status:string}>>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
+  const [ordersError, setOrdersError] = useState("");
 
   useEffect(() => {
     if (!supabase) return;
@@ -29,10 +30,11 @@ export default function AccountPage() {
     if (!session?.access_token) { setOrders([]); return; }
     let active = true;
     setOrdersLoading(true);
+    setOrdersError("");
     fetch("/api/orders/mine", { headers: { Authorization: `Bearer ${session.access_token}` }, cache: "no-store" })
-      .then(response => response.ok ? response.json() : Promise.reject(new Error("تعذر تحميل الطلبات")))
+      .then(async response => { if (!response.ok) { const detail = await response.json().catch(() => ({})); throw new Error(detail.error || "تعذر تحميل الطلبات"); } return response.json(); })
       .then(data => { if (active) setOrders(Array.isArray(data.orders) ? data.orders : []); })
-      .catch(() => { if (active) setOrders([]); })
+      .catch((err) => { if (active) { setOrders([]); setOrdersError(err instanceof Error ? err.message : "تعذر تحميل الطلبات"); } })
       .finally(() => { if (active) setOrdersLoading(false); });
     return () => { active = false; };
   }, [session?.access_token]);
