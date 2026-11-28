@@ -128,7 +128,7 @@ export default function AccountPage() {
             </>
           )}
 
-          <section className="mt-7 rounded-2xl border border-[#e8dfd2] bg-white p-5 text-right">
+          <section id="orders" className="mt-7 rounded-2xl border border-[#e8dfd2] bg-white p-5 text-right scroll-mt-28">
             <h2 className="mb-3 text-lg font-bold">طلباتي السابقة</h2>
             {!session ? (
               <p className="rounded-xl bg-[#F2ECE4] p-4 text-sm leading-7 text-[#82776b]">سجّلي الدخول أولًا لعرض الطلبات التي قمتِ بها من خلال حسابك.</p>
