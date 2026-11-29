@@ -272,7 +272,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => setLang(isAr ? "en" : "ar")} className="rounded-full border border-[#d8c7a9] bg-white px-3 py-1.5 text-xs font-semibold">{isAr ? "العربية | EN" : "EN | العربية"}</button>
             <a href="/cart" aria-label={isAr ? "عربة التسوق" : "Shopping cart"} className="relative flex h-10 min-w-10 items-center justify-center rounded-full border border-[#d8c7a9] bg-white px-2 text-lg">
-              <span aria-hidden="true">🛒</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6" /><circle cx="10" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>
               <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B8860D] px-1 text-[10px] font-bold text-white">{cartCount}</span>
             </a>
             <button type="button" onClick={() => setMenuOpen(value => !value)} aria-label={isAr ? "القائمة الرئيسية" : "Main menu"} aria-expanded={menuOpen} className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-[#d8c7a9] bg-white">
