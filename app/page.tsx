@@ -81,6 +81,7 @@ export default function Home() {
   const [addOpen, setAddOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favoritesReady, setFavoritesReady] = useState(false);
@@ -266,20 +267,25 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#FAF8F5] text-[#1E1E1E]" dir={isAr ? "rtl" : "ltr"}>
       <header className="sticky top-0 z-30 border-b border-[#e8dfd2] bg-[#FAF8F5]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 md:px-8">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 md:px-8">
           <a href="#" dir="ltr" aria-label="LEVEL" className="text-2xl font-black tracking-[.16em] [unicode-bidi:isolate]">LE<span className="text-[#B8860B]">V</span>EL</a>
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <a href="/account" className="rounded-full border border-[#d8c7a9] bg-white px-3 py-2 text-xs font-semibold">حسابي / تسجيل الدخول</a>
-            
-            <a href="/track-order" className="rounded-full border border-[#d8c7a9] bg-white px-3 py-2 text-xs font-semibold">تابع طلبك</a>
-            <button type="button" onClick={() => { setFilter("all"); setFavoritesOnly(true); document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }} aria-label={isAr ? "المفضلة" : "Favorites"} className="rounded-full border border-[#d8c7a9] bg-white px-3 py-2 text-xs font-semibold">♥ {isAr ? "المفضلة" : "Favorites"} ({favoriteIds.length})</button>
-            <a href="/cart" aria-label={`عربة التسوق، عدد القطع ${cartCount}`} className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d8c7a9] bg-white text-[#1E1E1E] transition hover:bg-[#F2ECE4]">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B8860B] px-1 text-[11px] font-bold text-white">{cartCount}</span>}
-            </a>
-            <button onClick={() => setLang(isAr ? "en" : "ar")} className="rounded-full border border-[#d8c7a9] px-4 py-2 text-sm font-semibold">{isAr ? "العربية | EN" : "EN | العربية"}</button>
-
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={() => setLang(isAr ? "en" : "ar")} className="rounded-full border border-[#d8c7a9] bg-white px-4 py-2 text-sm font-semibold">{isAr ? "العربية | EN" : "EN | العربية"}</button>
+            <button type="button" onClick={() => setMenuOpen(value => !value)} aria-label={isAr ? "القائمة الرئيسية" : "Main menu"} aria-expanded={menuOpen} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-[#d8c7a9] bg-white">
+              <span className="h-0.5 w-5 rounded-full bg-[#1E1E1E]"></span>
+              <span className="h-0.5 w-5 rounded-full bg-[#1E1E1E]"></span>
+              <span className="h-0.5 w-5 rounded-full bg-[#1E1E1E]"></span>
+            </button>
           </div>
+          {menuOpen && <nav aria-label={isAr ? "القائمة الرئيسية" : "Main navigation"} className="absolute end-4 top-full z-50 mt-2 max-h-[75vh] w-[min(340px,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-[#e8dfd2] bg-white p-3 shadow-xl">
+            <p className="px-3 pb-2 pt-1 text-xs font-bold tracking-widest text-[#9B741C]">{isAr ? "الأقسام" : "CATEGORIES"}</p>
+            {categoryOptions.map(([key, label]) => <button key={key} type="button" onClick={() => { setFilter(key); setFavoritesOnly(false); setMenuOpen(false); document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }} className="block w-full rounded-xl px-3 py-2.5 text-start text-sm hover:bg-[#F2ECE4]">{label}</button>)}
+            <div className="my-2 border-t border-[#eee5da]"></div>
+            <a href="/account" onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-semibold hover:bg-[#F2ECE4]">{isAr ? "تسجيل الدخول / حسابي" : "Sign in / My account"}</a>
+            <button type="button" onClick={() => { setFilter("all"); setFavoritesOnly(true); setMenuOpen(false); document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }} className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-start text-sm font-semibold hover:bg-[#F2ECE4]"><span>♥ {isAr ? "المفضلة" : "Favorites"}</span><span className="text-[#9B741C]">{favoriteIds.length}</span></button>
+            <a href="/cart" onClick={() => setMenuOpen(false)} className="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-semibold hover:bg-[#F2ECE4]"><span>{isAr ? "عربة التسوق" : "Shopping cart"}</span><span className="text-[#9B741C]">{cartCount}</span></a>
+            <a href="/track-order" onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-semibold hover:bg-[#F2ECE4]">{isAr ? "تابع طلبك" : "Track your order"}</a>
+          </nav>}
         </div>
       </header>
 
