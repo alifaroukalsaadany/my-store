@@ -109,7 +109,7 @@ export default function LadyDaianaDemo() {
         <p className="text-[10px] tracking-[.24em] text-[#9b7258]">LET’S CONNECT</p>
         <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-light leading-relaxed sm:text-4xl">إطلالتكِ المفضلة تبدأ من هنا</h2>
         <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#76685c]">هذه واجهة عرض تجريبية. بعد اعتماد التصميم يمكن ربطها بمنتجات البراند الحقيقية ووسائل التواصل والطلبات.</p>
-        <a href="mailto:hello@example.com?subject=Lady%20Daiana%20website%20demo" className="mt-7 inline-flex items-center gap-3 bg-[#342a24] px-8 py-3.5 text-sm text-white transition hover:bg-[#76543f]">ناقشي تصميم متجركِ <Arrow /></a>
+        <a href="#collection" className="mt-7 inline-flex items-center gap-3 bg-[#342a24] px-8 py-3.5 text-sm text-white transition hover:bg-[#76543f]">استكشفي المجموعة <Arrow /></a>
         <p className="mt-5 text-[10px] text-[#89796d]">صور المنتجات والنصوص الحالية لأغراض العرض فقط.</p>
       </section>
       <footer className="bg-[#29241f] px-5 py-6 text-center text-[10px] tracking-[.16em] text-[#d6c8bb]">LADY DAIANA · CONCEPT STORE DESIGN</footer>
