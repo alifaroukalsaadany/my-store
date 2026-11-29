@@ -266,7 +266,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#FAF8F5] text-[#1E1E1E]" dir={isAr ? "rtl" : "ltr"}>
-      <header className="sticky top-0 z-30 border-b border-[#e8dfd2] bg-[#FAF8F5]/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-[#e8dfd2] bg-[#FAF8F5]/95">
         <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 md:px-8">
           <a href="#" dir="ltr" aria-label="LEVEL" className="text-2xl font-black tracking-[.16em] [unicode-bidi:isolate]">LE<span className="text-[#B8860B]">V</span>EL</a>
           <div className="flex items-center gap-2">
@@ -285,8 +285,8 @@ export default function Home() {
             </button>
           </div>
           {menuOpen && <>
-            <button type="button" aria-label={isAr ? "إغلاق القائمة" : "Close menu"} onClick={() => setMenuOpen(false)} className="fixed inset-0 z-40 bg-black/60" />
-            <aside dir={isAr ? "rtl" : "ltr"} aria-label={isAr ? "القائمة الرئيسية" : "Main navigation"} className={"fixed inset-y-0 z-50 w-[min(88vw,420px)] overflow-y-auto bg-[#171717] px-6 pb-8 pt-6 text-white shadow-2xl " + (isAr ? "left-0" : "right-0")}>
+            <button type="button" aria-label={isAr ? "إغلاق القائمة" : "Close menu"} onClick={() => setMenuOpen(false)} className="fixed inset-0 z-[55] bg-black/60" />
+            <aside dir={isAr ? "rtl" : "ltr"} aria-label={isAr ? "القائمة الرئيسية" : "Main navigation"} className={"fixed inset-y-0 z-[60] w-[88vw] max-w-[420px] overflow-y-auto bg-[#171717] px-6 pb-8 pt-6 text-white shadow-2xl " + (isAr ? "left-0" : "right-0")}>
               <div className="mb-7 flex items-center justify-between border-b border-white/20 pb-5">
                 <span className="text-xl font-light tracking-[.22em]">LEVEL</span>
                 <button type="button" onClick={() => setMenuOpen(false)} aria-label={isAr ? "إغلاق" : "Close"} className="flex h-10 w-10 items-center justify-center text-3xl font-light text-white/80">×</button>
