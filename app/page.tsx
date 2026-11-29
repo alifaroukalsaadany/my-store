@@ -307,9 +307,6 @@ export default function Home() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div><p className="text-sm tracking-[.2em] text-[#9B741C]">THE COLLECTION</p><h2 className="mt-2 text-3xl font-semibold">{t.collection}</h2></div>
         </div>
-        <div className="mb-8 flex flex-wrap gap-2">
-          {categoryOptions.map(([key,label]) => <button key={key} onClick={() => { setFilter(key); setFavoritesOnly(false); }} className={`rounded-full px-5 py-2.5 text-sm ${filter===key && !favoritesOnly ? "bg-[#1E1E1E] text-white" : "border border-[#e1d6c7] bg-white"}`}>{label}</button>)}
-        </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visibleProducts.map(product => <article key={product.id} className="group overflow-hidden rounded-2xl border border-[#e9e0d5] bg-white shadow-[0_8px_30px_rgba(54,42,25,.04)]">
             <div className="relative bg-[#F2ECE4]">
