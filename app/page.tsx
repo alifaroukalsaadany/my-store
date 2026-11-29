@@ -270,20 +270,23 @@ export default function Home() {
         <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 md:px-8">
           <a href="#" dir="ltr" aria-label="LEVEL" className="text-2xl font-black tracking-[.16em] [unicode-bidi:isolate]">LE<span className="text-[#B8860B]">V</span>EL</a>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => setLang(isAr ? "en" : "ar")} className="rounded-full border border-[#d8c7a9] bg-white px-4 py-2 text-sm font-semibold">{isAr ? "العربية | EN" : "EN | العربية"}</button>
-            <button type="button" onClick={() => setMenuOpen(value => !value)} aria-label={isAr ? "القائمة الرئيسية" : "Main menu"} aria-expanded={menuOpen} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-[#d8c7a9] bg-white">
+            <button type="button" onClick={() => setLang(isAr ? "en" : "ar")} className="rounded-full border border-[#d8c7a9] bg-white px-3 py-1.5 text-xs font-semibold">{isAr ? "العربية | EN" : "EN | العربية"}</button>
+            <a href="/cart" aria-label={isAr ? "عربة التسوق" : "Shopping cart"} className="relative flex h-10 min-w-10 items-center justify-center rounded-full border border-[#d8c7a9] bg-white px-2 text-lg">
+              <span aria-hidden="true">🛒</span>
+              <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B8860D] px-1 text-[10px] font-bold text-white">{cartCount}</span>
+            </a>
+            <button type="button" onClick={() => setMenuOpen(value => !value)} aria-label={isAr ? "القائمة الرئيسية" : "Main menu"} aria-expanded={menuOpen} className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-[#d8c7a9] bg-white">
               <span className="h-0.5 w-5 rounded-full bg-[#1E1E1E]"></span>
               <span className="h-0.5 w-5 rounded-full bg-[#1E1E1E]"></span>
               <span className="h-0.5 w-5 rounded-full bg-[#1E1E1E]"></span>
             </button>
           </div>
-          {menuOpen && <nav aria-label={isAr ? "القائمة الرئيسية" : "Main navigation"} className="absolute end-4 top-full z-50 mt-2 max-h-[75vh] w-[min(340px,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-[#e8dfd2] bg-white p-3 shadow-xl">
-            <p className="px-3 pb-2 pt-1 text-xs font-bold tracking-widest text-[#9B741C]">{isAr ? "الأقسام" : "CATEGORIES"}</p>
-            {categoryOptions.map(([key, label]) => <button key={key} type="button" onClick={() => { setFilter(key); setFavoritesOnly(false); setMenuOpen(false); document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }} className="block w-full rounded-xl px-3 py-2.5 text-start text-sm hover:bg-[#F2ECE4]">{label}</button>)}
+          {menuOpen && <nav aria-label={isAr ? "القائمة الرئيسية" : "Main navigation"} className={"absolute " + (isAr ? "left-4" : "right-4") + " top-full z-50 mt-2 max-h-[75vh] w-[min(320px,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-[#e8dfd2] bg-white p-3 shadow-xl"}>
+            <p className="px-3 pb-2 pt-1 text-sm font-bold tracking-widest text-[#9B741C]">{isAr ? "الأقسام" : "CATEGORIES"}</p>
+            {categoryOptions.map(([key, label]) => <button key={key} type="button" onClick={() => { setFilter(key); setFavoritesOnly(false); setMenuOpen(false); document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }} className="block w-full rounded-xl px-3 py-3 text-start text-base hover:bg-[#F2ECE4]">{label}</button>)}
             <div className="my-2 border-t border-[#eee5da]"></div>
-            <a href="/account" onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-semibold hover:bg-[#F2ECE4]">{isAr ? "تسجيل الدخول / حسابي" : "Sign in / My account"}</a>
-            <button type="button" onClick={() => { setFilter("all"); setFavoritesOnly(true); setMenuOpen(false); document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }} className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-start text-sm font-semibold hover:bg-[#F2ECE4]"><span>♥ {isAr ? "المفضلة" : "Favorites"}</span><span className="text-[#9B741C]">{favoriteIds.length}</span></button>
-            <a href="/cart" onClick={() => setMenuOpen(false)} className="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-semibold hover:bg-[#F2ECE4]"><span>{isAr ? "عربة التسوق" : "Shopping cart"}</span><span className="text-[#9B741C]">{cartCount}</span></a>
+            <a href="/account" onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-3 text-base font-semibold hover:bg-[#F2ECE4]">{isAr ? "تسجيل الدخول / حسابي" : "Sign in / My account"}</a>
+            <button type="button" onClick={() => { setFilter("all"); setFavoritesOnly(true); setMenuOpen(false); document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" }); }} className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-start text-base font-semibold hover:bg-[#F2ECE4]"><span>♥ {isAr ? "المفضلة" : "Favorites"}</span><span className="text-[#9B741C]">{favoriteIds.length}</span></button>
             <a href="/track-order" onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-semibold hover:bg-[#F2ECE4]">{isAr ? "تابع طلبك" : "Track your order"}</a>
           </nav>}
         </div>
